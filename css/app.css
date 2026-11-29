@@ -75,7 +75,7 @@ header.top { position: sticky; top:0; z-index:20; background:color-mix(in srgb, 
 html.in-telegram header.top { padding-top:calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); }   /* clear Telegram's own buttons in full screen */
 .top-inner { max-width:1180px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:14px; }
 .brand { font-weight:600; letter-spacing:-0.4px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
-.brand .logo { width:34px; height:34px; border-radius:50%; background:url("../icons/icon-192.png?v=20261120b") center/cover; box-shadow:var(--sh-1); }
+.brand .logo { width:34px; height:34px; border-radius:50%; background:var(--surface-1) url("../icons/mark.png?v=20261129") center/68% no-repeat; box-shadow:var(--sh-1); }
 .badge { display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--bad); color:#fff; font-size:11px; font-weight:600; line-height:1; letter-spacing:0; font-variant-numeric:tabular-nums; vertical-align:middle; margin:-2px 0 0 4px; }
 .user-chip { display:flex; align-items:center; gap:8px; font-size:13px; white-space:nowrap; }
 main { max-width:1180px; margin:0 auto; padding:28px 20px 96px; }
@@ -307,7 +307,7 @@ tr.dragging { opacity:.9; box-shadow:0 4px 14px rgba(0,0,0,.18); }
 .auth .or::before, .auth .or::after { content:""; flex:1; height:1px; background:var(--track); }
 .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); animation:toast .18s cubic-bezier(.2,.8,.2,1); background:var(--text); color:var(--surface-1); padding:11px 18px; border-radius:999px; font-size:14px; z-index:60; box-shadow:0 6px 20px rgba(0,0,0,.25); }
 .toast.err { background:var(--bad); color:var(--surface-1); cursor:pointer; }
-.spinner { width:48px; height:48px; border-radius:12px; background:url("../icons/icon-192.png") center/cover; box-shadow:var(--sh-1); animation:pulse 1.2s ease-in-out infinite; margin:40px auto; }
+.spinner { width:48px; height:48px; border-radius:12px; background:var(--surface-1) url("../icons/mark.png?v=20261129") center/68% no-repeat; box-shadow:var(--sh-1); animation:pulse 1.2s ease-in-out infinite; margin:40px auto; }
 #app > .spinner { margin-top:38vh; }
 @keyframes pulse { 50% { transform:scale(.92); opacity:.6; } }
 @keyframes spin { to { transform:rotate(360deg); } }

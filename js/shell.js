@@ -71,7 +71,9 @@ function toggleTheme() {
 // Phone status bar / Telegram header follow the app theme, not just the OS setting.
 function paintChrome() {
   const c = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.content = c);
+  // iOS ignores edits to an existing tag, so swap in a fresh one.
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.remove());
+  document.head.append(Object.assign(document.createElement("meta"), { name: "theme-color", content: c }));
   try { TG?.setHeaderColor(c); TG?.setBackgroundColor(c); TG?.isVersionAtLeast("7.10") && TG.setBottomBarColor(c); } catch (e) {}
 }
 document.addEventListener("change", (e) => { const id = e.target && e.target.dataset ? e.target.dataset.showpw : null; if (id) { const el = document.getElementById(id); if (el) el.type = e.target.checked ? "text" : "password"; } });
