@@ -109,7 +109,8 @@ async function boot() {
 setInterval(() => { if (S.me && !document.hidden && currentRoute() === "overview") { CG.ensure(S.txs.map(t => t.coin_id)).then(() => { if (currentRoute() === "overview" && !document.querySelector(".overlay")) render(); }); } }, 60000);
 /* ===================== TELEGRAM MINI APP ===================== */
 const TG = window.Telegram?.WebApp?.initData ? window.Telegram.WebApp : null;
-function tgTheme() { try { if (!localStorage.getItem("cc-theme")) document.documentElement.dataset.theme = TG.colorScheme === "dark" ? "dark" : "light"; } catch (e) {} }
+paintChrome(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintChrome);
+function tgTheme() { try { if (!localStorage.getItem("cc-theme")) document.documentElement.dataset.theme = TG.colorScheme === "dark" ? "dark" : "light"; } catch (e) {} paintChrome(); }
 if (TG) { try { TG.ready(); TG.expand(); tgTheme(); TG.onEvent("themeChanged", tgTheme); TG.onEvent("fullscreenChanged", paintFsBtn); document.documentElement.classList.add("in-telegram"); } catch (e) {}
   // Scrolling to the very top/bottom of a long page shouldn't minimise or close the Mini App.
   try {
