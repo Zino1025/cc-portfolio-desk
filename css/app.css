@@ -308,7 +308,7 @@ tr.dragging { opacity:.9; box-shadow:0 4px 14px rgba(0,0,0,.18); }
 .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); animation:toast .18s cubic-bezier(.2,.8,.2,1); background:var(--text); color:var(--surface-1); padding:11px 18px; border-radius:999px; font-size:14px; z-index:60; box-shadow:0 6px 20px rgba(0,0,0,.25); }
 .toast.err { background:var(--bad); color:var(--surface-1); cursor:pointer; }
 .spinner { width:48px; height:48px; border-radius:12px; background:var(--surface-1) url("../icons/mark.png?v=20261129") center/68% no-repeat; box-shadow:var(--sh-1); animation:pulse 1.2s ease-in-out infinite; margin:40px auto; }
-#app > .spinner { margin-top:38vh; }
+#app > .spinner, #view > .spinner, #subview > .spinner { position:fixed; inset:0; margin:auto; }   /* startup and page loads share one spot, so the logo never jumps */
 @keyframes pulse { 50% { transform:scale(.92); opacity:.6; } }
 @keyframes spin { to { transform:rotate(360deg); } }
 @keyframes toast { from { opacity:0; transform:translate(-50%,8px); } }
