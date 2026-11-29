@@ -66,6 +66,8 @@ function toggleTheme() {
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
   try { localStorage.setItem("cc-theme", root.dataset.theme); } catch (e) {}
+  // The installed iPhone app only reads the status bar color on load.
+  if (navigator.standalone) return location.reload();
   paintChrome(); render();
 }
 // Phone status bar / Telegram header follow the app theme, not just the OS setting.
@@ -77,7 +79,6 @@ function paintChrome() {
   try { TG?.setHeaderColor(c); TG?.setBackgroundColor(c); TG?.isVersionAtLeast("7.10") && TG.setBottomBarColor(c); } catch (e) {}
 }
 document.addEventListener("change", (e) => { const id = e.target && e.target.dataset ? e.target.dataset.showpw : null; if (id) { const el = document.getElementById(id); if (el) el.type = e.target.checked ? "text" : "password"; } });
-try { const t = localStorage.getItem("cc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 window.addEventListener("hashchange", () => { if (location.hash !== "#trades") S.tradeFilter = null; S.me && render(); });
 
 function renderView(route) {
