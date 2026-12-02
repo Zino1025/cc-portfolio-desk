@@ -217,6 +217,7 @@ async function viewProfile(v) {
       <label class="toggle-row"><span><b>App</b>${canPush() ? "" : `<span class="d">Add the Desk to your Home Screen from Safari first</span>`}</span><input type="checkbox" class="switch" id="n-app" ${canPush() ? "" : "disabled"}></label>
       <label class="toggle-row"><span><b>Telegram</b>${p.telegram_chat_id ? "" : `<span class="d">Open the Desk from the CC bot once first</span>`}</span><input type="checkbox" class="switch" id="n-tg" ${p.telegram_chat_id ? (p.tg_mute ? "" : "checked") : "disabled"}></label>
     </div>
+    ${isStandalone() ? "" : `<a class="card cta-card" href="#profile" id="p-install" style="max-width:560px"><div class="t">Add to home screen</div><span class="icon-btn sm">${ICON.arrow}</span></a>`}
     <a class="card cta-card" href="#help" style="max-width:560px"><div class="t">Help</div><span class="icon-btn sm">${ICON.arrow}</span></a>
     <div class="card" style="max-width:560px;margin-top:16px" id="tk-card"><h2>Report a bug</h2>
       <label class="field"><span>Type</span><select id="tk-kind" class="as-seg"><option value="bug">Bug</option><option value="idea"${draft ? " selected" : ""}>Idea</option></select></label>
@@ -256,6 +257,7 @@ async function viewProfile(v) {
     } catch (e) { $("#p-err").textContent = e.message; }
   };
   $("#p-signout").onclick = signOut;
+  $("#p-install") && ($("#p-install").onclick = (e) => { e.preventDefault(); openInstall(); });
   $("#p-pw-save").onclick = async () => {
     const pw = $("#p-pw").value; if (pw.length < 8) return $("#p-err").textContent = "Password needs 8+ characters.";
     try { await api.updatePassword(pw); toast("Password changed"); $("#p-pw").value = ""; } catch (e) { $("#p-err").textContent = e.message; }

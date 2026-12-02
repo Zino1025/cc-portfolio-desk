@@ -29,9 +29,9 @@ const HELP = [
     <h3>From Telegram</h3>
     <ol class="steps"><li>Open the Desk from <b>@CCPortfolioManagerBot</b>.</li>
       <li>When the “Get the Desk on your home screen” banner appears, tap <b>Telegram shortcut</b>. Or tap <b>Safari app</b> (iPhone) or <b>Browser app</b> (Android), then follow the steps below.</li>
-      <li>Missed the banner? Tap Telegram's <b>⋯</b> menu, then <b>Add to Home Screen</b>. Or send <b>/home</b> to the bot.</li></ol>
+      <li>Missed the banner? Tap your avatar (top right), then <b>Add to home screen</b>.</li></ol>
     <h3>From Safari on iPhone</h3>
-    <ol class="steps"><li>Open the Desk in Safari.</li>
+    <ol class="steps"><li>In the Desk inside Telegram, tap your avatar, then <b>Add to home screen</b> → <b>Safari app</b>. It opens in Safari for you.</li>
       <li>Tap <b>Share</b>. On iOS 26, tap <b>•••</b> next to the address bar first, then <b>Share</b>.</li>
       <li>Tap <b>Add to Home Screen</b>. You may need to tap <b>View More</b> first.</li>
       <li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>

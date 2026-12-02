@@ -152,7 +152,7 @@ document.addEventListener("pointerdown", (e) => {
 }, true);
 /* ===================== INSTALL (PWA) ===================== */
 // Home-screen install: Android/desktop Chrome get the real Install prompt, iPhone gets the Share → Add to Home Screen steps,
-// Telegram gets "Open in browser". Hidden once installed; dismissing hides it for a week (Profile → Add to home screen brings it back).
+// Telegram gets "Open in browser". Hidden once installed; Profile → Add to home screen brings it back.
 let installEvt = null;
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; installBanner(); });
@@ -217,12 +217,16 @@ function showInstall(preSignin) {
     paintInstall(preSignin, `Telegram shortcut opens here, signed in. The ${isIOS ? "Safari" : "browser"} app runs full screen on its own.`, "Telegram shortcut", () => TG.addToHomeScreen(), [isIOS ? "Safari app" : "Browser app", openBrowserInstall]));
   browserInstall(preSignin);
 }
-const openBrowserInstall = () => TG.openLink(location.origin + location.pathname + "?install=1");
+const openBrowserInstall = () => TG.openLink(location.origin + location.pathname + "?install=1", isIOS ? { try_browser: "safari" } : undefined);   // straight to Safari, not Telegram's browser
+function openInstall() {   // Profile → Add to home screen
+  installForced = true; $(".install")?.remove(); showInstall(false);
+  setTimeout(() => $(".install") || (location.hash = "help-install"), 500);
+}
 const tgHome = () => !!TG?.isVersionAtLeast?.("8.0");
 function browserInstall(preSignin) {
-  const how = TG ? (isIOS ? "Open it in Safari, then tap Share → Add to Home Screen." : "Open it in your browser, then install it.") : installEvt ? null : isIOS ? `Tap Share, then Add to Home Screen${preSignin ? ", and sign in from there" : ""}.` : "";
+  const how = TG ? (isIOS ? "Open it in Safari, then tap Share → Add to Home Screen." : "Open it in your browser, then install it.") : installEvt ? null : isIOS ? `Tap ••• (or Share), then Share → Add to Home Screen${preSignin ? ", and sign in from there" : ""}.` : "";
   if (how === "") return;
-  paintInstall(preSignin, how, TG ? "Open in browser" : installEvt ? "Install" : null, () => {
+  paintInstall(preSignin, how, TG ? (isIOS ? "Open in Safari" : "Open in browser") : installEvt ? "Install" : null, () => {
     if (TG) return openBrowserInstall();
     installEvt.prompt(); installEvt.userChoice.then((c) => c.outcome === "accepted" && $(".install")?.remove());
   });
@@ -232,7 +236,7 @@ function paintInstall(preSignin, how, label, go, alt) {
   if (!installForced) markInstallSeen();
   const el = document.createElement("div");
   el.className = "install" + (preSignin ? " pre-signin" : ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Install the Desk");
-  el.innerHTML = `<img src="icons/icon-192.png?v=20261120b" alt=""><div class="t"><b>Get the Desk on your home screen</b>${how ? `<div class="secondary">${how}</div>` : ""}
+  el.innerHTML = `<img src="icons/icon-192.png?v=20261201b" alt=""><div class="t"><b>Get the Desk on your home screen</b>${how ? `<div class="secondary">${how}</div>` : ""}
     ${label ? `<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn primary small" data-go>${label}</button>${alt ? `<button class="btn small" data-alt>${alt[0]}</button>` : ""}</div>` : ""}</div>
     <button class="icon-btn sm" data-x aria-label="Dismiss">${ICON.x}</button>`;
   document.body.appendChild(el);
