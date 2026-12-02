@@ -1,7 +1,7 @@
 // Service worker: makes the Desk installable and quick to open.
 // Pages: network first, last copy when offline. Versioned files (?v=, icons, pinned CDN libraries): cache first,
 // safe because every change gets a new ?v= URL. Supabase and price APIs are never touched.
-const C = "cc-desk-1";
+const C = "cc-desk-2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

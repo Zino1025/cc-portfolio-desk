@@ -231,7 +231,7 @@ async function paintHero(txs, chartId = "hero") {
    One hero number with an arrow (not color alone), then the same donut + legend as the app. */
 async function shareCard(pf) {
   const W = 1080, H = 1350, cv = Object.assign(document.createElement("canvas"), { width: W, height: H }), c = cv.getContext("2d");
-  const B = { bg: "#000000", card: "#15121b", line: "#2a2433", txt: "#faf8fd", mut: "#a39cb3", good: "#3ce38a", bad: "#ff5d7d", yellow: "#facc15", purple: "#8b5cf6",
+  const B = { bg: "#000000", card: "#15121b", line: "#2a2433", txt: "#faf8fd", mut: "#a39cb3", good: "#3ce38a", bad: "#ff5d7d", yellow: "#facc15", purple: "#67115c",
     series: ["#9d4bff", "#d9c2ff", "#fef0a4", "#3ce38a", "#ff8fc8", "#3cc9f5"], other: "#3d3648" };
   try { await document.fonts.load('600 40px "Inter Tight"'); } catch (e) {}
   const F = (w, px, ls = 0) => { c.font = `${w} ${px}px "Inter Tight", system-ui, sans-serif`; c.letterSpacing = ls + "px"; };
