@@ -232,7 +232,7 @@ async function paintHero(txs, chartId = "hero") {
 async function shareCard(pf) {
   const W = 1080, H = 1350, cv = Object.assign(document.createElement("canvas"), { width: W, height: H }), c = cv.getContext("2d");
   const B = { bg: "#000000", card: "#15121b", line: "#2a2433", txt: "#faf8fd", mut: "#a39cb3", good: "#3ce38a", bad: "#ff5d7d", yellow: "#facc15", purple: "#7936a9",
-    series: ["#9d4bff", "#d9c2ff", "#fef0a4", "#3ce38a", "#ff8fc8", "#3cc9f5"], other: "#3d3648" };
+    series: ["#9940d9", "#d9c2ff", "#fef0a4", "#3ce38a", "#ff8fc8", "#3cc9f5"], other: "#3d3648" };
   try { await document.fonts.load('600 40px "Inter Tight"'); } catch (e) {}
   const F = (w, px, ls = 0) => { c.font = `${w} ${px}px "Inter Tight", system-ui, sans-serif`; c.letterSpacing = ls + "px"; };
   const t = pf.totals, f = S.flows.length ? flowTotals() : null, ret = f && f.dep ? (t.value + f.wd - f.dep) / f.dep * 100 : t.pnlPct, up = !(ret < 0);
