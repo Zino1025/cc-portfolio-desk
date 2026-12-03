@@ -96,9 +96,9 @@ function renderView(route) {
 /* ===================== MEMBER: OVERVIEW ===================== */
 function holdingsTable(pf, editable = false) {
   if (!pf.holdings.length) return `<div class="empty"><div class="big">No holdings yet</div>${editable ? `<div style="margin-top:12px"><button class="btn primary" id="empty-import">Import</button></div>` : ""}</div>`;
-  const list = `<div class="hl-list">${pf.holdings.map(h => `<div class="hl-row" ${editable ? `data-coin="${esc(h.coin_id)}"` : ""}>
+  const list = `<div class="hl-list"><div class="hl-head"><span>Price · 24h</span><span>Value · P&amp;L</span></div>${pf.holdings.map(h => `<div class="hl-row" ${editable ? `data-coin="${esc(h.coin_id)}"` : ""}>
       <div class="coin">${coinIcon(h)}</div>
-      <div style="min-width:0"><div class="nm">${esc((h.symbol || h.coin_id).toUpperCase())}</div><div class="q num">${h.alloc.toFixed(0)}% · ${fmtPrice(h.price)}${h.priceEstimated ? "*" : ""}</div></div>
+      <div style="min-width:0"><div class="nm">${esc((h.symbol || h.coin_id).toUpperCase())}</div><div class="q num">${fmtPrice(h.price)}${h.priceEstimated ? "*" : ` <span class="${signCls(h.change24)}">${fmtPct(h.change24)}</span>`}</div></div>
       <div class="rt"><div class="val num">${fmtUsd(h.value)}</div><div class="num ${signCls(h.pnl)}">${fmtPct(h.pnlPct)}</div></div>
     </div>`).join("")}</div>`;
   return `${list}<div class="table-wrap hl-table"><table><thead><tr><th></th><th>Coin</th><th class="r">Holdings</th><th class="r">Avg buy</th><th class="r">Price</th><th class="r hide-sm">24h</th><th class="r">Invested</th><th class="r">Value</th><th class="r">P&amp;L</th><th class="r hide-sm">Alloc</th><th class="hide-sm">First buy</th></tr></thead><tbody>
