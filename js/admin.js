@@ -18,7 +18,9 @@ function openBroadcast() {
     ["pick", "Pick members…", (r, c, picked) => picked.has(r.p.id)],
   ];
   const picked = new Set();
+  const PLAN = { all: () => true, elite: (r) => r.p.tier !== "signals", signals: (r) => ["signals", "both"].includes(r.p.tier) };
   const { ov, close } = openModal(`
+    <label class="field"><span>Plan</span><select id="bc-plan" class="as-seg"><option value="all">All</option><option value="elite">Elite</option><option value="signals">Signals</option></select></label>
     <label class="field"><span>Send to</span><select id="bc-aud">${AUD.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select></label>
     <label class="field hidden" id="bc-coin-wrap"><span>Coin</span><select id="bc-coin">${coinList.map((c, i) => `${i === big.length && i ? `<option disabled>──────────</option>` : ""}<option value="${esc(c.id)}">${big.includes(c.id) ? "★ " : ""}${esc(c.symbol)} · ${plural(c.n, "holder")}</option>`).join("")}</select></label>
     <div class="hidden" id="bc-pick" style="margin-bottom:12px"><input type="search" id="bc-q" placeholder="Search members…" style="margin-bottom:6px">
@@ -32,11 +34,11 @@ function openBroadcast() {
   $("#bc-cancel", ov).onclick = close;
   const targets = () => {
     const a = $("#bc-aud", ov).value, fn = AUD.find(x => x[0] === a)[2], c = $("#bc-coin", ov).value;
-    return rows.filter(r => fn(r, c, picked));
+    return rows.filter(r => PLAN[$("#bc-plan", ov).value](r) && fn(r, c, picked));
   };
   const paintList = () => {
     const q = $("#bc-q", ov).value.toLowerCase();
-    $("#bc-list", ov).innerHTML = rows.filter(r => !q || memberName(r.p).toLowerCase().includes(q) || (r.p.telegram_handle || "").toLowerCase().includes(q))
+    $("#bc-list", ov).innerHTML = rows.filter(r => PLAN[$("#bc-plan", ov).value](r)).filter(r => !q || memberName(r.p).toLowerCase().includes(q) || (r.p.telegram_handle || "").toLowerCase().includes(q))
       .map(r => `<label style="display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer"><input type="checkbox" data-id="${esc(r.p.id)}" ${picked.has(r.p.id) ? "checked" : ""} style="width:auto"> ${esc(memberName(r.p))} <span class="muted" style="font-size:12px">${esc(atHandle(r.p.telegram_handle))}</span></label>`).join("") || `<div class="muted" style="padding:6px 0">No members match.</div>`;
     $("#bc-list", ov).querySelectorAll("[data-id]").forEach(cb => cb.onchange = () => { cb.checked ? picked.add(cb.dataset.id) : picked.delete(cb.dataset.id); paintCount(); });
   };
@@ -54,6 +56,7 @@ function openBroadcast() {
     paintCount();
   };
   $("#bc-coin", ov).onchange = paintCount;
+  $("#bc-plan", ov).onchange = () => { if ($("#bc-aud", ov).value === "pick") paintList(); paintCount(); };
   $("#bc-q", ov).oninput = debounce(paintList, 120);
   $("#bc-send", ov).onclick = async () => {
     const body = $("#bc-body", ov).value.trim(), t = targets();
